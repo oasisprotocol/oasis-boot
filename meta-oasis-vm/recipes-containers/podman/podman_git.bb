@@ -17,9 +17,9 @@ DEPENDS = " \
     gettext-native \
 "
 
-SRCREV = "be85287fcf4590961614ee37be65eeb315e5d9ff"
+SRCREV = "2fe8b50c2bfba110e8b9dfd28828d77c64973056"
 SRC_URI = " \
-    git://github.com/containers/libpod.git;branch=v5.4;protocol=https \
+    git://github.com/containers/libpod.git;branch=v5.8;protocol=https \
     ${@bb.utils.contains('PACKAGECONFIG', 'rootless', 'file://50-podman-rootless.conf', '', d)} \
     file://run-ptest \
 "
@@ -31,7 +31,7 @@ GO_IMPORT = "import"
 
 S = "${WORKDIR}/git"
 
-PV = "v5.4.1"
+PV = "v5.8.11"
 
 CVE_STATUS[CVE-2022-2989] = "fixed-version: fixed since v4.3.0"
 CVE_STATUS[CVE-2023-0778] = "fixed-version: fixed since v4.5.0"
