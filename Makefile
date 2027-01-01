@@ -43,6 +43,11 @@ build-inner:
 	@cp $(INTERMEDIATE_ARTIFACTS_DIR)/oasis-vm-stage2-basic-tdx.tar.bz2 $(FINAL_ARTIFACTS_DIR)/stage2-basic.tar.bz2
 	@cp $(INTERMEDIATE_ARTIFACTS_DIR)/oasis-vm-stage2-podman-tdx.tar.bz2 $(FINAL_ARTIFACTS_DIR)/stage2-podman.tar.bz2
 	@cp $(INTERMEDIATE_ARTIFACTS_DIR)/bzImage-initramfs-tdx.bin $(FINAL_ARTIFACTS_DIR)/stage1.bin
+	@cd $(FINAL_ARTIFACTS_DIR) && \
+		export LC_ALL=C && \
+		artifacts=(*) && \
+		shasum -a 256 "$${artifacts[@]}" > SHA256SUMS && \
+		shasum -a 512256 "$${artifacts[@]}" > SHA512-256SUMS
 
 # Cleanup.
 clean:

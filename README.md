@@ -14,7 +14,14 @@ make sure Docker is available.
 make
 ```
 
-The resulting artifacts will be located in `build/artifacts`.
+The resulting artifacts and their SHA-256 and SHA-512/256 checksums will be
+located in `build/artifacts`. To verify the artifacts, run the following from
+that directory:
+
+```
+shasum -a 256 -c SHA256SUMS
+shasum -a 512256 -c SHA512-256SUMS
+```
 
 ## Targets
 
